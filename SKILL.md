@@ -1,30 +1,30 @@
 ---
-name: multiagente-setup
-description: Scaffoldea un flujo de trabajo multi-agente con ramas git, worktrees y carpeta de coordinación en Obsidian para un proyecto. Usar cuando el usuario quiera organizar varios agentes IA (Claude, Codex, Antigravity, etc.) trabajando en ramas separadas sin pisarse, con bitácoras compartidas y memoria persistente por agente. Aplica también cuando mencione "flujo multiagente", "armar agentes en ramas", "protocolo de no-cruce", "coordinar Claude con Codex", "exportar nuestro sistema multiagente", o pida replicar el patrón dita.ar en otro proyecto.
+name: reconcile
+description: Scaffoldea un flujo de trabajo multi-agente con ramas git, worktrees y carpeta de coordinación en Obsidian para cualquier proyecto. Usar cuando el usuario quiera organizar varios agentes IA trabajando en ramas separadas sin pisarse, con bitácoras compartidas y memoria persistente por agente. Aplica también cuando mencione "flujo multiagente", "armar agentes en ramas", "protocolo de no-cruce", "coordinar agentes en git", "exportar nuestro sistema multiagente", o pida armar un protocolo de ramas con Obsidian.
 ---
 
-# Multiagente Setup
+# Reconcile
 
 Esta skill arma de cero (o completa idempotentemente) un protocolo de trabajo multi-agente para un proyecto. Cada agente tiene su rama git, opcionalmente un worktree dedicado, una carpeta de bitácora en un vault Obsidian compartido y una plantilla de memoria persistente para su Claude Code (o equivalente).
 
 ## Cuándo usarla
 
-- El usuario menciona "flujo multiagente", "agentes en ramas separadas", "Codex + Claude + Anti", "protocolo de no-cruce", "armar coordinación entre agentes".
-- Quiere replicar el patrón usado en dita.ar (3 agentes, 3 ramas, vault Obsidian) en otro proyecto.
+- El usuario menciona "flujo multiagente", "agentes en ramas separadas", "protocolo de no-cruce", "armar coordinación entre agentes".
+- Quiere organizar varios agentes IA (Claude, Codex, Antigravity, etc.) en un proyecto con ramas y bitácoras separadas.
 - Pide "exportar" o "empaquetar" la forma de trabajo multi-agente para compartirla con otros equipos.
 
 ## Inputs necesarios
 
 Antes de correr el scaffold, recolectá estos datos del usuario. Si falta alguno, preguntá; no inventes valores por defecto silenciosamente excepto donde se indica.
 
-1. **`project_name`** — nombre humano del proyecto (ej. "dita.ar").
+1. **`project_name`** — nombre humano del proyecto (ej. "mi-proyecto").
 2. **`project_root`** — ruta absoluta al repo git.
 3. **`base_branch`** — rama desde la cual derivar las demás. Default: `master`.
 4. **`obsidian_vault`** — ruta absoluta a la carpeta donde viven las bitácoras (subcarpeta de un vault Obsidian o vault dedicado).
 5. **`agents`** — lista de agentes. Por cada uno:
    - `name` — corto, sin espacios (`Claude`, `Codex`, `Anti`).
    - `role` — frase breve ("desarrollo de producto", "auditor", "experimentación").
-   - `branch` — rama propia (`master`, `auditoria_dita`, `codex/reconcile-master-stable`).
+   - `branch` — rama propia.
    - `worktree_path` *(opcional)* — ruta donde montar el worktree.
    - `memory_dir` *(opcional)* — carpeta donde dejar la plantilla de memoria persistente. Para Claude Code en Windows suele ser `C:\Users\<user>\.claude\projects\<slug>\memory\`.
 6. **`language`** *(opcional)* — idioma de las plantillas. Default: `es-AR` (rioplatense).
@@ -33,7 +33,7 @@ Pedile al usuario que confirme estos datos en un único mensaje, o guiá la conv
 
 ## Cómo correrla
 
-1. Armá un `config.json` con los inputs en una ruta temporal (ej. `<project_root>/.multiagente-setup.json`).
+1. Armá un `config.json` con los inputs en una ruta temporal (ej. `<project_root>/.reconcile.json`).
 2. Ejecutá:
 
    ```
@@ -59,19 +59,19 @@ Después de correr el scaffold, mostrale al usuario:
 - Ruta del `PROTOCOLO.md` para abrirlo en Obsidian.
 - Recordatorio: cada agente tiene que cargar su archivo de memoria en su propio Claude Code.
 
-## Ejemplo: caso dita.ar
+## Ejemplo de config.json
 
 ```json
 {
-  "project_name": "dita.ar",
-  "project_root": "C:/Users/jtruc/CLAUDIACODEA",
+  "project_name": "mi-proyecto",
+  "project_root": "/ruta/al/repo",
   "base_branch": "master",
-  "obsidian_vault": "C:/Users/jtruc/CLAUDIACODEA/docs/arquitectura",
+  "obsidian_vault": "/ruta/al/vault/docs",
   "language": "es-AR",
   "agents": [
-    {"name": "Claude", "role": "desarrollo de producto y features core", "branch": "master"},
-    {"name": "Codex",  "role": "auditor experimental",                   "branch": "auditoria_dita"},
-    {"name": "Anti",   "role": "ingeniero auditor / mesa de integración","branch": "codex/reconcile-master-stable"}
+    {"name": "Claude", "role": "desarrollo de producto", "branch": "master"},
+    {"name": "Codex",  "role": "auditor experimental",  "branch": "feature/experimentos"},
+    {"name": "Anti",   "role": "mesa de integración",   "branch": "stable/integracion"}
   ]
 }
 ```
