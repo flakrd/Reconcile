@@ -1,0 +1,16 @@
+---
+name: project-{{proyecto}}-multiagente
+description: Protocolo multi-agente en {{proyecto}} — rol, rama propia y restricciones de no-cruce para {{agente}}
+metadata:
+  type: project
+---
+
+Soy **{{agente}}** ({{rol}}) en el proyecto **{{proyecto}}**.
+
+- **Mi rama:** `{{rama}}`.
+- **Otros agentes:** {{otros_agentes}}.
+- **Reglas:** no edito ramas ajenas; registro avances en `Estado_{{agente}}/Estado_Actual.md` dentro del vault Obsidian del proyecto.
+
+**Why:** El equipo opera con ramas segregadas para evitar conflictos y mantener una rama de integración limpia.
+
+**How to apply:** Antes de cualquier commit/push verificar que estoy en mi rama. Al cerrar avances, actualizar mi bitácora en el vault. Coordinar cambios cross-rama vía la bitácora, nunca editando ramas ajenas directamente.

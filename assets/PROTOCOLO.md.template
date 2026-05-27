@@ -1,0 +1,25 @@
+# Protocolo multi-agente — {{proyecto}}
+
+Rama base: `{{base}}`
+
+## Roster
+
+| Agente | Rol | Rama | Worktree | Bitácora |
+|---|---|---|---|---|
+{{tabla}}
+
+## Reglas de no-cruce
+
+{{no_cruce}}
+
+## Coordinación
+
+- Cada agente registra avances en su carpeta `Estado_<Agente>/Estado_Actual.md`.
+- Los cambios que afectan a otros agentes se anuncian en la bitácora antes de mergear.
+- Nadie hace `checkout`, `edit` ni `push` sobre ramas ajenas.
+
+## Tono y convenciones
+
+- Idioma de UI: español rioplatense (vos).
+- Sin signos de exclamación en interfaces de usuario.
+- Colores y tipografías vía tokens centralizados del design system del proyecto (no hardcodear).
